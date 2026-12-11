@@ -25,7 +25,7 @@ Implementación, entrenamiento y evaluación de tres arquitecturas fundamentales
 - `artifacts/` — Checkpoints (`best.keras`) e historiales de entrenamiento de las corridas de referencia:
   - [`artifacts/mlp/20261209T033256982425Z/`](./artifacts/mlp/20261209T033256982425Z/) — Checkpoint (época 25) e historial ([`history.csv`](./artifacts/mlp/20261209T033256982425Z/history.csv)) de la MLP.
   - [`artifacts/cnn/20261209T033337903398Z/`](./artifacts/cnn/20261209T033337903398Z/) — Checkpoint (época 35) e historial ([`history.csv`](./artifacts/cnn/20261209T033337903398Z/history.csv)) de la CNN.
-  - [`artifacts/rnn-appliances/20261210T041028654959Z/`](./artifacts/rnn-appliances/20261210T041028654959Z/) — Checkpoint (época 7) e historial ([`history.csv`](./artifacts/rnn-appliances/20261210T041028654959Z/history.csv)) de la LSTM.
+  - [`artifacts/rnn/20261210T041028654959Z/`](./artifacts/rnn/20261210T041028654959Z/) — Checkpoint (época 7) e historial ([`history.csv`](./artifacts/rnn/20261210T041028654959Z/history.csv)) de la LSTM.
 - `README.md` — Documentación del proyecto.
 
 ---
@@ -93,32 +93,25 @@ Todos los conjuntos de datos seleccionados evitan datasets introductorios básic
 
 ### Ejecución local
 
-1. **Clonar el repositorio e ingresar al directorio:**
-   ```bash
-   git clone https://github.com/<tu-usuario>/deep-learning-project-2026.git
-   cd deep-learning-project-2026
-   ```
+1. **Obtener el proyecto.** Clonar y descargar el repositorio.
 
-2. **Crear y activar un entorno virtual (Python 3.12+ recomendado) e instalar dependencias:**
+2. **Crear el entorno con Python 3.12 de 64 bits, instalar las dependencias y abrir JupyterLab.** Los notebooks pueden ejecutarse con CPU. Para una plataforma sin un paquete compatible de TensorFlow, usar Google Colab.
 
    En **Windows (PowerShell)**:
    ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m jupyterlab
    ```
 
    En **Linux / macOS**:
    ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   .venv/bin/python -m jupyterlab
    ```
 
-3. **Abrir JupyterLab y ejecutar los notebooks en orden (`01_MLP.ipynb`, `02_CNN.ipynb`, `03_RNN.ipynb`):**
-   ```bash
-   jupyter lab
-   ```
+3. **Ejecutar el notebook a revisar.** Seleccionar el kernel de Python 3.12 del entorno `.venv` y ejecutar las celdas de arriba abajo. Cada notebook se puede ejecutar de forma independiente.
    > **Nota:** La primera ejecución requiere conexión a internet para descargar los datasets desde UCI (`ucimlrepo`) y Hugging Face (`datasets`). El notebook `02_CNN.ipynb` guarda automáticamente el subconjunto descargado en `~/.cache/proyectoml/pixel-art-atlas-phase2.npz`.
 
 ### Ejecución en Google Colab
